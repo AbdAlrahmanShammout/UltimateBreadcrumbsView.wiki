@@ -1,8 +1,27 @@
 # UltimateBreadcrumbsView
-> UltimaleBreadcrumbView is a customized Breadcrumb with many added flexible features that give you control over your content path that you can use to navigate easily through your application,
+UltimaleBreadcrumbView is a customized Breadcrumbs with many added flexible features that gives you control over your content path that you can use to navigate easily through your application,
 <br>If you have any question or suggestion with this library , welcome to tell me !
 
 ## Demo
+
+## component UltimateBreadcrumbsView
+### Consists of three basic parts.
+**PathItemStyle.**
+
+| method|description|parameter type|
+| ------------- |:-------------:| :-----|
+|`setPathItemBackgroundResId()`|the background of the path item but of the **resource**| ```@DrawableRes int```|
+|`setPathItemBackgroundColor()`|the background of the path item but of the **Color**| ```@ColorInt int```|
+|`setPathItemBackgroundDrawable()`|the background of the path item but of the **Drawable**| ```Drawable```|
+|`setActivePathItemBackgroundResId()`|the background of the **Active** path item but of the **resource**|  ```@DrawableRes int```|
+|`setActivePathItemBackgroundColor()`|the background of the **Active** path item but of the **Color**|  ```@ColorInt int```|
+|`setActivePathItemBackgroundDrawable()`|the background of the **Active** path item but of the **Drawable**| ```Drawable```|
+|`setPathItemTextColor()`|the color of the path item text| ```@ColorInt int```|
+|`setActivePathItemTextColor()`|the color of the **Active** path item text| ```@ColorInt int```|
+
+
+
+
 
 
 ## Usage
@@ -81,7 +100,7 @@ ultimateBreadcrumbsView.back();
 ```
 
 ### Step 4
-It's very simple use just like .
+It's very simple to use.
 
 ```java
 ultimateBreadcrumbsView.setOnClickListenerBreadcrumbs(new OnClickListenerBreadcrumbs() {
@@ -103,6 +122,23 @@ ultimateBreadcrumbsView.setOnClickListenerBreadcrumbs(new OnClickListenerBreadcr
                 index+"  onPathItemLongClick = "+title, Toast.LENGTH_SHORT).show();
     }
 });
+```
+
+## custom style for special path item
+```java
+//create new PathItemStyle and set attr
+PathItemStyle pathItemStyle = new PathItemStyle();
+pathItemStyle.setPathItemBackgroundColor(Color.RED);
+pathItemStyle.setActivePathItemBackgroundColor(Color.
+pathItemStyle.setPathItemTextColor(Color.GREEN);
+pathItemStyle.setActivePathItemTextColor(Color.YELLOW
+
+//create new PathItem
+PathItem pathItem = new PathItem("title");
+//set special style 
+pathItem.setPathItemStyle(pathItemStyle, false);//The second parameter boolean for use Style Also In Active
+//add to ultimateBreadcrumbsView
+ultimateBreadcrumbsView.addToPath(pathItem);
 ```
 
 # Contact me
